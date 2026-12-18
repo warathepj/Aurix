@@ -1,0 +1,21 @@
+{
+  "$schema": "https://wails.io/schemas/config.v2.json",
+  "name": "Aurix",
+  "outputfilename": "aurix",
+  "version": "1.0.0",
+  "frontend:install": "npm install",
+  "frontend:build": "npm run build",
+  "frontend:dev:watcher": "npm run dev",
+  "frontend:dev:serverUrl": "auto",
+  "author": {
+    "name": "warathepj",
+    "email": "80021220+warathepj@users.noreply.github.com"
+  },
+  "info": {
+    "companyName": "Aurix",
+    "productName": "Aurix",
+    "productVersion": "1.0.0",
+    "copyright": "Copyright © 2026 Aurix",
+    "comments": "Aurix precision telemetry dashboard"
+  }
+}

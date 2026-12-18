@@ -1,0 +1,31 @@
+# Wails build output
+build/bin/
+*.exe
+*.dll
+*.so
+*.dylib
+*.app
+
+# Frontend
+node_modules/
+frontend/node_modules/
+frontend/dist/*
+!frontend/dist/.gitkeep
+frontend/dist-ssr/
+coverage/
+*.tsbuildinfo
+
+# Go
+*.test
+*.out
+/vendor/
+aurix
+
+# Local environment and settings
+.env
+.env.*
+*.local
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

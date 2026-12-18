@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: #07090d;
+    color: #f8fafc;
+    font-family: 'Noto Sans Thai', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  button,
+  select,
+  input {
+    font: inherit;
+  }
+}
+
+@keyframes pulse-colon {
+  0%,
+  49% {
+    color: #38bdf8;
+  }
+  50%,
+  100% {
+    color: #64748b;
+  }
+}
+
+.blink-colon {
+  animation: pulse-colon 1000ms steps(2, start) infinite;
+}
+
+@keyframes shimmer-pulse {
+  0%,
+  100% {
+    opacity: 0.9;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.skeleton-pulse {
+  animation: shimmer-pulse 1200ms ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blink-colon,
+  .skeleton-pulse {
+    animation: none;
+  }
+}
