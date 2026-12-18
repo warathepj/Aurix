@@ -4,6 +4,8 @@ A desktop dashboard built with **Wails v2 + React + TypeScript + Go**. It shows 
 
 The UI follows the dark **Modern 2040** design from `aurix_modern_2040_dashboard/code.html`.
 
+![Aurix dashboard](images/dashboard.png)
+
 ## Features
 
 - Bangkok clock with Thai Buddhist-calendar date, blinking separators, and 24h/12h switch
@@ -33,10 +35,13 @@ If a refresh fails, the Go cache keeps and returns the last successful value wit
 
 ## Prerequisites
 
-- Go 1.26+ (built with Go 1.27)
+- Go 1.26+ (per `go.mod`)
 - Node.js LTS + npm
 - Wails CLI v2: `go install github.com/wailsapp/wails/v2/cmd/wails@v2.17.3`
-- Platform build dependencies (Linux: GTK 3, WebKit2GTK 4.0 or 4.1, `pkg-config`; system tray on Linux uses StatusNotifier/AppIndicator over D-Bus)
+- Platform build dependencies:
+  - **Windows**: WebView2 runtime (preinstalled on Windows 10/11); no extra packages needed
+  - **macOS**: no extra dependencies
+  - **Linux**: GTK 3, WebKit2GTK 4.0 or 4.1, `pkg-config`; system tray uses StatusNotifier/AppIndicator over D-Bus
 
 On Ubuntu 24.04, WebKit2GTK 4.1 is available and requires the `webkit2_41` build tag:
 
@@ -54,11 +59,18 @@ wails dev
 ## Build
 
 ```bash
+# Windows (produces aurix.exe)
+wails build
+
+# macOS (produces an .app bundle)
+wails build
+
+# Linux
 wails build -tags webkit2_41   # Ubuntu 24.04 / WebKit2GTK 4.1
 wails build                    # WebKit2GTK 4.0 systems
 ```
 
-The production binary is written to `build/bin/aurix`. Production metadata (name, version, icon, bundle identifier) is configured in `wails.json`, `build/`, and `build/appicon.svg`.
+The production binary is written to `build/bin/` (`aurix` on Linux/macOS, `aurix.exe` on Windows). Production metadata (name, version, icon, bundle identifier) is configured in `wails.json`, `build/`, and `build/appicon.svg`.
 
 ## Tests and checks
 
@@ -92,7 +104,7 @@ Options:
 - Minimize to tray instead of closing
 - Last window size and position
 
-Invalid or missing values fall back to defaults. `startOnLogin` uses the OS login-item mechanism (XDG autostart `.desktop` on Linux, LaunchAgent on macOS, Startup shortcut on Windows).
+Invalid or missing values fall back to defaults. `startOnLogin` uses the OS login-item mechanism (XDG autostart `.desktop` on Linux, LaunchAgent on macOS, HKCU `Run` registry value on Windows).
 
 ## Keyboard shortcuts
 
@@ -104,8 +116,11 @@ Invalid or missing values fall back to defaults. `startOnLogin` uses the OS logi
 app.go                  Wails-bound methods, tray/window lifecycle
 main.go                 Wails window options
 tray.go                 System tray controller
-autostart.go            Start-on-login integration
+autostart.go            Start-on-login integration (XDG / macOS)
+autostart_windows.go    Windows login-item (HKCU Run) autostart
+CHANGELOG.md            Release history
 services/
+  endpoints.go          Centralized provider URLs (swappable in tests)
   gold.go               XAUS XAU/USD service
   bitcoin.go            CoinGecko price service
   chart.go              CoinGecko 24h sparkline service
@@ -119,6 +134,8 @@ frontend/src/
   hooks/useDashboard.ts Data loading, timers, refresh coordination
   lib/format.ts         Locale-aware formatting
 ```
+
+Release history is in `CHANGELOG.md`.
 
 ## Notes
 

@@ -9,8 +9,7 @@ build/bin/
 # Frontend
 node_modules/
 frontend/node_modules/
-frontend/dist/*
-!frontend/dist/.gitkeep
+frontend/dist/
 frontend/dist-ssr/
 coverage/
 *.tsbuildinfo
@@ -29,3 +28,7 @@ aurix
 Thumbs.db
 .idea/
 .vscode/
+
+# Tooling / local machine state
+.perch/
+.freebuff/
